@@ -1,6 +1,13 @@
-# 작업지시서: Herdr 앱에 파일 뷰어 mod 3개와 설정 설치
+# Herdr 앱 mod 설정: 무엇을 어떻게 설치하는가
 
-이 문서는 kiro-cli 가 순서대로 실행하는 작업지시서다. 이 문서가 있는 폴더(이 저장소의 루트)를 `GUIDE_DIR` 이라 부른다.
+설치는 저장소 루트의 `install.sh` 하나로 끝난다. 이 문서는 그 스크립트가 무엇을 하는지, 직접 하나씩 하려면 어떻게 하는지, 화면에서 확인할 것, 업스트림 변경을 가져오는 방법을 적는다.
+
+```sh
+sh install.sh --dry-run     # 무엇을 복사할지만 본다
+sh install.sh               # 설치
+```
+
+`install.sh` 는 아래 4(받기)부터 7(mdh)까지를 순서대로 하고, 3(준비물)을 먼저 확인한다. 5(레이아웃)는 레이아웃을 만들 뿐 전환하지 않는다. 앱 종료, `settings.json` 수정, 다른 키 바꾸기는 하지 않는다. 다시 실행해도 같은 결과다. 아래 절차는 스크립트를 쓰지 않고 같은 일을 직접 하거나, kiro-cli 에게 시킬 때의 순서다. 이 문서가 있는 폴더의 상위(이 저장소의 루트)를 `GUIDE_DIR` 이라 부른다.
 
 ## 1. 목표
 
@@ -61,7 +68,7 @@ uname -s
 ```sh
 git clone --recurse-submodules https://github.com/ivorycirrus/herdr-mod-custom-setup
 cd herdr-mod-custom-setup
-GUIDE_DIR=$PWD
+GUIDE_DIR=$PWD       # 저장소 루트
 ```
 
 이미 받았으면 `git submodule update --init` 만 한다. `herdr-cria/` 와 `herdr-md/` 가 비어 있지 않아야 한다.
@@ -161,9 +168,9 @@ herdr-app do tab.new --name preview --mod cria-file-preview --props '{"file":"/�
 herdr-app shot 확인.png                 # 현재 창 화면
 ```
 
-### 사용자가 화면에서 확인할 것
+## 직접 확인할 것 (Check by hand)
 
-에이전트는 Files 패널을 클릭할 수 없으므로 "사용자 확인 필요" 로 보고한다. 직접 확인한 것으로 쓰지 않는다.
+스크립트와 에이전트는 Files 패널을 클릭할 수 없으므로 "사용자 확인 필요" 로 보고한다. 직접 확인한 것으로 쓰지 않는다.
 
 1. Files 패널에서 파일 한 번 클릭 → 선택 강조만 되고 열리지 않는다.
 2. 같은 파일 더블클릭 → `.md` 는 `herdr-md` 로, 그 밖은 `cria-file-preview` 로 새 탭에 열린다. 열린 파일을 다시 더블클릭하면 새 탭이 생기지 않고 그 탭으로 이동한다.
