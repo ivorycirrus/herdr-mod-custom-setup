@@ -1,6 +1,6 @@
 # herdr-mod-custom-setup
 
-Personal Herdr app setup: the file-viewer mods, from my forks as submodules, plus the layout, key and install scripts.
+Quick Herdr app setup: the file-viewer mods from my forks, as submodules, with the layout, key and install scripts.
 
 ## Quick Setup
 
