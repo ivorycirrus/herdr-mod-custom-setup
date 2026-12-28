@@ -13,9 +13,5 @@
         "ChaitanyaShahare.lazygit"
       ]
     }
-  },
-  "mounts": [
-    "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/.aws,target=/home/vscode/.aws,type=bind,consistency=cached"
-  ]
+  }
 }
