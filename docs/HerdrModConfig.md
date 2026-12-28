@@ -3,9 +3,18 @@
 설치는 저장소 루트의 `install.sh` 하나로 끝난다. 이 문서는 그 스크립트가 무엇을 하는지, 직접 하나씩 하려면 어떻게 하는지, 화면에서 확인할 것, 업스트림 변경을 가져오는 방법을 적는다.
 
 ```sh
+# 한 줄 설치: 저장소를 ~/herdr-mod-custom-setup 에 받고(HERDR_SETUP_DIR 로 바꾼다) 설치한다
+curl -fsSL https://raw.githubusercontent.com/ivorycirrus/herdr-mod-custom-setup/main/install.sh | sh
+
+# 먼저 무엇을 복사할지만 보려면
+curl -fsSL https://raw.githubusercontent.com/ivorycirrus/herdr-mod-custom-setup/main/install.sh | sh -s -- --dry-run
+
+# 이미 받았으면 저장소 루트에서
 sh install.sh --dry-run     # 무엇을 복사할지만 본다
 sh install.sh               # 설치
 ```
+
+준비물은 Herdr 앱(실행 중), `git`, `node` 다. `python3` 는 `mdh` 에 필요하다. 바꾸기 전에 `keys.json`, `layouts/main-cria.json`, 기존 mod 폴더를 `~/herdr-app-mod-backup-<날짜시각>/` 에 복사한다. 설치 뒤에는 레이아웃을 전환하는 명령(`herdr-app do layout.switch '{"name":"main-cria"}'`)과 아래 "직접 확인할 것" 을 안내한다. 환경변수 `HERDR_APP_HOME` 은 다른 앱 홈을, `HERDR_SETUP_DIR` 는 저장소를 받을 위치를 정한다.
 
 `install.sh` 는 아래 4(받기)부터 7(mdh)까지를 순서대로 하고, 3(준비물)을 먼저 확인한다. 5(레이아웃)는 레이아웃을 만들 뿐 전환하지 않는다. 앱 종료, `settings.json` 수정, 다른 키 바꾸기는 하지 않는다. 다시 실행해도 같은 결과다. 아래 절차는 스크립트를 쓰지 않고 같은 일을 직접 하거나, kiro-cli 에게 시킬 때의 순서다. 이 문서가 있는 폴더의 상위(이 저장소의 루트)를 `GUIDE_DIR` 이라 부른다.
 
