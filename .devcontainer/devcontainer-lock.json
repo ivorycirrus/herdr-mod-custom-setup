@@ -1,0 +1,9 @@
+{
+  "features": {
+    "ghcr.io/georgofenbeck/features/lazygit-linuxbinary:1": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/georgofenbeck/features/lazygit-linuxbinary@sha256:5f95752dbaf9a2798039e7cfd09887dca886654899de5c3c257d870c74230523",
+      "integrity": "sha256:5f95752dbaf9a2798039e7cfd09887dca886654899de5c3c257d870c74230523"
+    }
+  }
+}
