@@ -1,0 +1,8 @@
+[submodule "herdr-cria"]
+	path = herdr-cria
+	url = https://github.com/ivorycirrus/herdr-cria
+	branch = custom
+[submodule "herdr-md"]
+	path = herdr-md
+	url = https://github.com/ivorycirrus/herdr-md
+	branch = custom
